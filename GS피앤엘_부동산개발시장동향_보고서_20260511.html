@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>GS 피앤엘 신사업 검토 : 부동산 개발 시장 동향 보고서 (2026-05-11)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+@page { size: A4 landscape; margin: 0; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: #2D2D2D;
+  background: #f0f2f5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  gap: 20px;
+}
+
+@media print {
+  body { background: #fff; padding: 0; gap: 0; }
+  .page { width: 297mm; height: 210mm; overflow: hidden; page-break-after: always; }
+}
+
+@media screen {
+  .page { zoom: 1.27; }
+}
+
+/* PAGE — 화면 잘림 방지: min-height + overflow visible */
+.page {
+  width: 297mm;
+  min-height: 210mm;
+  overflow: visible;
+  page-break-after: always;
+  margin: 0 auto;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  background: #fff;
+}
+.page-inner {
+  padding: 0 15mm 9mm 15mm;
+  min-height: 210mm;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+/* HEADER */
+.report-header {
+  background: linear-gradient(135deg, #1B3A6B 0%, #0E2240 100%);
+  color: #fff;
+  padding: 9px 18px;
+  margin: 0 -15mm 12px -15mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3.5px solid #C9A84C;
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+.header-badge {
+  background: #C9A84C; color: #1B3A6B;
+  font-size: 7pt; font-weight: 900;
+  padding: 2px 8px; border-radius: 3px;
+  letter-spacing: 1px; display: block; margin-bottom: 4px;
+}
+.report-title {
+  font-size: 13.5pt; font-weight: 900;
+  letter-spacing: -0.5px; line-height: 1.15;
+}
+.header-divider {
+  width: 1px; height: 36px;
+  background: rgba(255,255,255,0.22); margin: 0 4px;
+}
+.header-sub { font-size: 8pt; opacity: 0.72; line-height: 1.6; }
+.header-right { text-align: right; }
+.report-week { font-size: 13pt; font-weight: 700; color: #C9A84C; line-height: 1.2; }
+.report-date { font-size: 8.5pt; opacity: 0.8; margin-top: 3px; }
+
+/* SNAPSHOT */
+.snapshot-row {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 8px; margin-bottom: 11px;
+}
+.snapshot-card {
+  background: linear-gradient(155deg,#F4F7FC,#EBF0FA);
+  border-radius: 8px; padding: 9px 12px; text-align: center;
+  border-top: 3.5px solid #1B3A6B;
+}
+.snapshot-label { font-size: 7.5pt; color: #5A6880; margin-bottom: 4px; font-weight: 600; line-height: 1.3; }
+.snapshot-value { font-size: 17pt; font-weight: 900; color: #1B3A6B; line-height: 1; }
+.snapshot-unit { font-size: 10pt; font-weight: 500; }
+.snapshot-sub { font-size: 7pt; color: #888; margin-top: 3px; line-height: 1.4; }
+.snapshot-change {
+  display: inline-block; font-size: 7.5pt; font-weight: 700;
+  margin-top: 5px; padding: 2px 8px; border-radius: 10px;
+}
+.tag-up { color: #C0392B; background: #FDECEA; }
+.tag-down { color: #1A6CB0; background: #EBF3FD; }
+.tag-stable { color: #1A7A45; background: #E6F5EC; }
+.tag-hot { color: #7B2D8B; background: #F4E8FA; }
+.tag-warn { color: #B26900; background: #FFF4DE; }
+
+/* SECTION TITLES */
+.section-title {
+  font-size: 11pt; font-weight: 700; color: #1B3A6B;
+  border-left: 4px solid #C9A84C; padding-left: 9px;
+  margin-bottom: 9px; letter-spacing: -0.3px;
+}
+.section-title-sm {
+  font-size: 9.5pt; font-weight: 700; color: #1B3A6B;
+  border-left: 3px solid #C9A84C; padding-left: 7px;
+  margin-bottom: 7px;
+}
+
+/* 2-COL */
+.two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 15px; flex: 1; min-height: 0; }
+.two-col-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; flex: 1; min-height: 0; }
+.col-section { overflow: visible; display: flex; flex-direction: column; }
+
+/* NEWS */
+.news-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.news-item { border-bottom: 1px solid #E4EAF4; padding-bottom: 8px; }
+.news-item:last-child { border-bottom: none; padding-bottom: 0; }
+.news-header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+.news-tag {
+  display: inline-block; background: #1B3A6B; color: #fff;
+  font-size: 7pt; font-weight: 700; padding: 2px 7px;
+  border-radius: 3px; white-space: nowrap; flex-shrink: 0;
+}
+.news-tag.hotel { background: #8B4513; }
+.news-tag.retail { background: #2E7D32; }
+.news-tag.deal { background: #6A1B9A; }
+.news-tag.office { background: #1A5276; }
+.news-tag.reit { background: #AA6C39; }
+.news-tag.policy { background: #2C3E50; }
+.news-tag.senior { background: #4A7C59; }
+.news-tag.logi { background: #5D4037; }
+.news-tag.yongsan { background: #B91C1C; }
+
+.news-title { font-size: 10pt; font-weight: 700; color: #1a1a2e; line-height: 1.35; }
+.news-title a { color: #1a1a2e; text-decoration: none; border-bottom: 1px dotted #AAB4CE; }
+.news-title a:hover { color: #1B3A6B; border-bottom-color: #1B3A6B; }
+.news-body { font-size: 8.5pt; color: #555; line-height: 1.65; margin-top: 3px; }
+.news-point {
+  font-size: 8.5pt; color: #9A7A28; font-weight: 600;
+  margin-top: 4px; padding: 4px 8px;
+  background: #FFF8E7; border-left: 2.5px solid #C9A84C;
+  border-radius: 0 4px 4px 0; line-height: 1.5;
+}
+
+/* DEAL CARDS */
+.deal-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.deal-card {
+  background: #FAFBFD; border: 1px solid #D0DAEA;
+  border-radius: 8px; padding: 9px 12px; position: relative;
+  border-left: 3px solid #1B3A6B;
+}
+.deal-card.hotel-deal { border-left-color: #8B4513; }
+.deal-card.office-deal { border-left-color: #1A5276; }
+.deal-card.reit-deal { border-left-color: #AA6C39; }
+.deal-card.senior-deal { border-left-color: #4A7C59; }
+.deal-card.yongsan-deal { border-left-color: #B91C1C; }
+.deal-card.logi-deal { border-left-color: #5D4037; }
+.deal-card.retail-deal { border-left-color: #2E7D32; }
+.deal-type-badge {
+  position: absolute; top: 9px; right: 10px;
+  background: #C9A84C; color: #fff;
+  font-size: 6.5pt; font-weight: 700;
+  padding: 2px 7px; border-radius: 10px;
+}
+.deal-name { font-size: 9.5pt; font-weight: 700; color: #1B3A6B; margin-bottom: 6px; padding-right: 86px; line-height: 1.35; }
+.deal-name a { color: #1B3A6B; text-decoration: none; border-bottom: 1px dotted #8aaad0; }
+.deal-name a:hover { border-bottom-color: #1B3A6B; }
+.deal-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.deal-spec { display: flex; align-items: center; gap: 4px; font-size: 8pt; }
+.spec-label { color: #888; font-size: 7.5pt; }
+.spec-value { font-weight: 700; color: #333; }
+.deal-desc { font-size: 8.5pt; color: #555; line-height: 1.6; border-top: 1px dashed #E0E8F5; padding-top: 5px; }
+
+/* TERM BOX */
+.term-box {
+  background: linear-gradient(160deg,rgba(27,58,107,0.04),rgba(201,168,76,0.07));
+  border: 1.5px solid rgba(201,168,76,0.45); border-radius: 10px;
+  padding: 13px 16px; margin-bottom: 11px;
+}
+.term-word { font-size: 16pt; font-weight: 900; color: #1B3A6B; letter-spacing: -0.5px; }
+.term-eng { font-size: 9.5pt; color: #C9A84C; font-weight: 700; margin-left: 5px; }
+.term-full { font-size: 8pt; color: #999; margin-top: 2px; font-style: italic; }
+.term-def { font-size: 9.2pt; color: #444; line-height: 1.75; margin-top: 9px; }
+.term-analogy {
+  background: #fff; border-left: 3px solid #C9A84C;
+  border-radius: 0 6px 6px 0; padding: 7px 11px;
+  font-size: 8.7pt; color: #555; margin-top: 9px; line-height: 1.65;
+}
+.term-analogy strong { color: #9A7A28; }
+.term-trio {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 7px; margin-top: 9px;
+}
+.trio-card {
+  background: #F4F7FC; border-radius: 6px; padding: 8px 9px; text-align: center;
+}
+.trio-label { font-size: 7pt; color: #888; margin-bottom: 3px; font-weight: 600; }
+.trio-name { font-size: 8.7pt; font-weight: 700; color: #1B3A6B; }
+.trio-val { font-size: 7.7pt; color: #C9A84C; font-weight: 700; margin-top: 2px; }
+
+/* COMPARE TABLE */
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-top: 5px; }
+.cmp-table th { background: #1B3A6B; color: #fff; padding: 6px 7px; text-align: center; font-weight: 700; font-size: 7.5pt; }
+.cmp-table td { border: 1px solid #DDE4F0; padding: 6px 8px; vertical-align: top; line-height: 1.5; font-size: 7.8pt; }
+.cmp-table tr:nth-child(even) td { background: #F7F9FC; }
+.cmp-table .row-label { background: #EFF3FA !important; font-weight: 700; color: #1B3A6B; font-size: 7.8pt; }
+.cmp-table .hl { background: #FFF8E7 !important; }
+
+/* TIMELINE — 용산 매각 사슬 */
+.timeline {
+  display: flex; flex-direction: column;
+  gap: 0; position: relative;
+  padding-left: 22px; margin-top: 4px;
+}
+.timeline::before {
+  content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px;
+  width: 2px; background: linear-gradient(to bottom, #C9A84C, #1B3A6B);
+}
+.tl-item {
+  position: relative; padding: 5px 0 8px 12px;
+}
+.tl-item::before {
+  content: ''; position: absolute; left: -22px; top: 8px;
+  width: 12px; height: 12px; background: #fff;
+  border: 2.5px solid #C9A84C; border-radius: 50%;
+  z-index: 1;
+}
+.tl-item.major::before { background: #C9A84C; border-color: #1B3A6B; }
+.tl-item.new::before { background: #B91C1C; border-color: #B91C1C; }
+.tl-year {
+  display: inline-block; font-size: 8.5pt; font-weight: 800;
+  color: #1B3A6B; background: #EBF0FB; padding: 1px 7px;
+  border-radius: 3px; margin-right: 6px;
+}
+.tl-item.new .tl-year { background: #B91C1C; color: #fff; }
+.tl-actor { font-size: 8.7pt; font-weight: 700; color: #1a1a2e; }
+.tl-desc { font-size: 7.8pt; color: #555; margin-top: 2px; line-height: 1.55; }
+
+/* SOUNDS HANNAM ANALYSIS BOX */
+.case-box {
+  background: linear-gradient(160deg,#FAFBFD,#F0F5FA);
+  border: 1.5px solid #1B3A6B33;
+  border-radius: 10px; padding: 13px 15px; margin-top: 6px;
+}
+.case-title {
+  font-size: 11pt; font-weight: 800; color: #1B3A6B;
+  margin-bottom: 8px; padding-bottom: 6px;
+  border-bottom: 1.5px dashed #C9A84C;
+  display: flex; align-items: center; gap: 6px;
+}
+.case-sub { font-size: 8pt; color: #888; margin-left: auto; font-weight: 500; }
+.case-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 7px; margin-bottom: 9px;
+}
+.case-stat {
+  background: #fff; border: 1px solid #DDE4F0; border-radius: 5px;
+  padding: 6px 8px; text-align: center;
+}
+.case-stat-label { font-size: 6.8pt; color: #888; }
+.case-stat-value { font-size: 9.5pt; font-weight: 800; color: #1B3A6B; margin-top: 2px; }
+.case-stat-unit { font-size: 7pt; color: #C9A84C; font-weight: 700; margin-top: 1px; }
+.case-section { margin-bottom: 8px; }
+.case-section:last-child { margin-bottom: 0; }
+.case-h { font-size: 8.5pt; font-weight: 800; color: #1B3A6B; margin-bottom: 3px; }
+.case-h::before { content: '▸ '; color: #C9A84C; }
+.case-p { font-size: 8.2pt; color: #555; line-height: 1.65; }
+.case-p strong { color: #1B3A6B; }
+.tenant-row {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px;
+}
+.tenant-chip {
+  background: #fff; border: 1px solid #C9A84C66;
+  font-size: 7.5pt; padding: 2px 8px; border-radius: 12px;
+  color: #1B3A6B; font-weight: 600;
+}
+.tenant-chip.kakao { background: #FFF9E8; border-color: #C9A84C; }
+
+/* EOD DOMINO BOX */
+.eod-box {
+  background: linear-gradient(160deg,#FFF5F5,#FFE8E8);
+  border: 1.5px solid #B91C1C44; border-radius: 10px;
+  padding: 13px 15px;
+}
+.eod-title {
+  font-size: 10.5pt; font-weight: 800; color: #B91C1C;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.eod-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 7px; margin-bottom: 9px;
+}
+.eod-cell {
+  background: #fff; border: 1px solid #E8C8C8;
+  border-left: 3px solid #B91C1C;
+  border-radius: 5px; padding: 7px 9px;
+}
+.eod-asset { font-size: 8pt; font-weight: 800; color: #B91C1C; }
+.eod-loc { font-size: 7pt; color: #888; }
+.eod-price { font-size: 8.5pt; font-weight: 700; color: #1B3A6B; margin-top: 4px; }
+.eod-status { font-size: 7.3pt; color: #555; margin-top: 2px; line-height: 1.5; }
+
+/* TREND */
+.trend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.trend-card {
+  background: #F5F8FD; border-radius: 7px; padding: 9px 11px;
+  display: flex; align-items: flex-start; gap: 8px; border: 1px solid #E2EAF6;
+}
+.trend-icon { font-size: 17pt; line-height: 1.1; min-width: 26px; text-align: center; }
+.trend-sector { font-size: 8.5pt; font-weight: 700; color: #1B3A6B; margin-bottom: 3px; letter-spacing: -0.2px; }
+.trend-text { font-size: 8pt; color: #555; line-height: 1.6; }
+
+/* NEXT WEEK */
+.next-week-box {
+  background: #FFFAED; border: 1.5px solid #E8C840;
+  border-radius: 8px; padding: 9px 13px; margin-bottom: 9px;
+}
+.next-week-title { font-size: 9pt; font-weight: 700; color: #9A7A28; margin-bottom: 6px; }
+.next-week-item {
+  font-size: 8.5pt; color: #555; padding-left: 13px;
+  position: relative; line-height: 1.6; margin-bottom: 5px;
+}
+.next-week-item:last-child { margin-bottom: 0; }
+.next-week-item::before { content: '→'; position: absolute; left: 0; color: #C9A84C; font-weight: 700; }
+
+/* GS BOX */
+.gspnl-box {
+  background: linear-gradient(135deg,#1B3A6B,#243E72);
+  border-radius: 9px; padding: 13px 15px; color: #fff;
+}
+.gspnl-title { font-size: 10pt; font-weight: 700; color: #C9A84C; margin-bottom: 9px; }
+.gspnl-item {
+  font-size: 8.6pt; color: rgba(255,255,255,0.93); line-height: 1.65;
+  padding-left: 14px; position: relative; margin-bottom: 7px;
+}
+.gspnl-item:last-child { margin-bottom: 0; }
+.gspnl-item::before { content: '▸'; position: absolute; left: 0; color: #C9A84C; }
+.gspnl-item strong { color: #D4C080; }
+
+/* FOOTER */
+.report-footer {
+  margin-top: auto; padding-top: 7px;
+  border-top: 1px solid #DDE4F0; font-size: 7pt; color: #AAA;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-page { font-weight: 700; color: #1B3A6B; opacity: 0.55; font-size: 7.5pt; }
+
+/* BONUS TERMS MINI */
+.bonus-terms-mini {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px;
+  margin-top: 4px;
+}
+.bonus-term-mini {
+  background: #FAFBFD; border: 1px solid #D0DAEA;
+  border-left: 3px solid #1B3A6B;
+  border-radius: 6px; padding: 8px 10px;
+}
+.bonus-term-mini .btm-word { font-size: 9.5pt; font-weight: 800; color: #1B3A6B; margin-bottom: 3px; }
+.bonus-term-mini .btm-word .btm-eng { font-size: 7.2pt; color: #C9A84C; font-weight: 700; margin-left: 3px; }
+.bonus-term-mini .btm-def { font-size: 7.8pt; color: #555; line-height: 1.55; }
+
+/* MAP — 용산 전자상가 */
+.yongsan-map {
+  background: linear-gradient(180deg, #F0F5FA, #E2EAF6);
+  border: 1.5px solid #1B3A6B44;
+  border-radius: 10px; padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.map-title {
+  font-size: 9.5pt; font-weight: 800; color: #1B3A6B;
+  margin-bottom: 8px;
+}
+.map-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+.map-cell {
+  background: #fff; border: 1px solid #C5D2E5;
+  border-radius: 4px; padding: 5px 6px; font-size: 7pt;
+  line-height: 1.4; text-align: center;
+}
+.map-cell.f-and-f { background: #FFF0F0; border-color: #B91C1C; border-width: 2px; }
+.map-cell.blitz { background: #EBF0FB; border-color: #1B3A6B; }
+.map-cell.hyundai { background: #FFFAED; border-color: #E8C840; }
+.map-cell.seobu { background: #F0FBF3; border-color: #2E7D32; }
+.map-cell.neo { background: #F5E8FA; border-color: #6A1B9A; }
+.map-cell.empty { background: #F5F5F5; border-style: dashed; color: #999; }
+.map-bldg { font-weight: 800; color: #1B3A6B; font-size: 8pt; }
+.map-cell.f-and-f .map-bldg { color: #B91C1C; }
+.map-owner { font-size: 6.5pt; color: #555; margin-top: 2px; }
+
+/* GS Insight Card (for pages 2-3) */
+.insight-card {
+  background: #FAFBFD; border: 1px solid #D0DAEA;
+  border-top: 3px solid #C9A84C;
+  border-radius: 6px; padding: 8px 11px;
+  margin-bottom: 7px;
+}
+.insight-card:last-child { margin-bottom: 0; }
+.insight-h { font-size: 8.8pt; font-weight: 800; color: #1B3A6B; margin-bottom: 3px; }
+.insight-p { font-size: 7.8pt; color: #555; line-height: 1.6; }
+.insight-p strong { color: #B26900; }
+
+</style>
+</head>
+<body>
+
+<!-- =============================== PAGE 1 — 헤드라인 + 뉴스 + 딜 =============================== -->
+<div class="page">
+<div class="page-inner">
+
+  <div class="report-header">
+    <div class="header-left">
+      <div>
+        <span class="header-badge">GS P&amp;L 신사업</span>
+        <div class="report-title">GS 피앤엘 신사업 검토 : 부동산 개발 시장 동향 보고서</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-sub">이번 주 특집 테마<br><strong style="color:#C9A84C; font-size:9.5pt;">🏙️ 용산이 다시 움직인다 — 30년 매각사슬의 종착 vs 물류 EOD 도미노</strong></div>
+    </div>
+    <div class="header-right">
+      <div class="report-week">2026년 5월 2주차</div>
+      <div class="report-date">발행일 2026. 05. 11 (월) &nbsp;|&nbsp; Vol. 5</div>
+    </div>
+  </div>
+
+  <div class="snapshot-row">
+    <div class="snapshot-card">
+      <div class="snapshot-label">F&amp;F 나진상가 10·11동 인수가</div>
+      <div class="snapshot-value">3,085<span class="snapshot-unit">㎡</span></div>
+      <div class="snapshot-sub">특별계획구역4 · 용적률 800% · 100m 이상 / 프로젝트리츠 구조 검토</div>
+      <div class="snapshot-change tag-hot">신규 진입 ◆</div>
+    </div>
+    <div class="snapshot-card">
+      <div class="snapshot-label">캡스톤 인천 오류동 매입가</div>
+      <div class="snapshot-value">1,600<span class="snapshot-unit">만/평</span></div>
+      <div class="snapshot-sub">'22년 스마일게이트AM으로부터 인수 · EOD 발생 · 공매행</div>
+      <div class="snapshot-change tag-up">거품 청산 ▲</div>
+    </div>
+    <div class="snapshot-card">
+      <div class="snapshot-label">'26년 1Q 서울 A급 오피스 공실률</div>
+      <div class="snapshot-value">4.0<span class="snapshot-unit">%</span></div>
+      <div class="snapshot-sub">전분기 -0.3%p · 7분기만의 첫 하락 · GBD 2.5%로 최저</div>
+      <div class="snapshot-change tag-down">하락 전환 ▼</div>
+    </div>
+    <div class="snapshot-card">
+      <div class="snapshot-label">'26년 1Q 상업용 부동산 거래액</div>
+      <div class="snapshot-value">6.25<span class="snapshot-unit">조원</span></div>
+      <div class="snapshot-sub">전년 동기 -17% · 오피스 73% 점유 · 성수·강남 리테일 임대료 +10%</div>
+      <div class="snapshot-change tag-stable">선별적 회복 →</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="flex:1; min-height:0;">
+
+    <!-- LEFT : NEWS -->
+    <div class="col-section">
+      <div class="section-title">📰 이번 주 주요 뉴스</div>
+      <div class="news-list">
+
+        <div class="news-item">
+          <div class="news-header">
+            <span class="news-tag yongsan">용산 · 프로젝트리츠</span>
+            <div class="news-title">
+              <a href="https://www.sedaily.com/NewsView/1Z2PLI0S38" target="_blank">
+                F&amp;F, IMM인베 '나진상가 10·11동' 인수 추진 — 프로젝트리츠 구조 검토
+              </a>
+            </div>
+          </div>
+          <div class="news-body">패션 대기업 <strong>F&amp;F(에프앤에프)</strong>가 IMM인베스트먼트의 펀드 엑시트 매물인 용산 나진상가 10·11동(특별계획구역4·부지면적 3,085.9㎡) 지분 인수를 추진. <strong>프로젝트리츠 구조</strong>로 개발·운영을 일관 수행하는 방안 검토 중. 인근 부지는 <strong>용적률 800% 이하, 높이 100m 이상</strong> 프라임 오피스로 개발 인허가 확정 — 용산국제업무지구 인접 호재.</div>
+          <div class="news-point">⚡ 패션·소비재 대기업이 부동산 개발 디벨로퍼로 직접 진입하는 첫 신호 — '사옥테크' 다음 단계는 '프로젝트리츠 시행자'</div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-header">
+            <span class="news-tag yongsan">용산 · 매각 사슬</span>
+            <div class="news-title">
+              <a href="https://biz.heraldcorp.com/article/10583016" target="_blank">
+                나진상가 일대 재개발 9년 만 본격화 — IMM '6동·3만㎡' 분할 매각 완료 임박
+              </a>
+            </div>
+          </div>
+          <div class="news-body">IMM인베스트먼트는 2017년부터 약 3,000억원에 나진산업 지분 100%를 인수한 뒤, 나진상가 6개동을 <strong>5개 인수자에게 분할 매각</strong>하며 펀드 회수를 진행. 서부T&amp;D(1,800평) → 현대엘리베이터(14동) → 네오밸류(15·17·18동) → 블리츠AM(15동 + 이지스AM 공동 17·18동, 글로벌세아 SI) 순. 10·11동·19·20동의 F&amp;F 인수가 성사되면 <strong>IMM의 9년 엑시트 완성</strong>.</div>
+          <div class="news-point">⚡ 한 자산을 단일 매수자가 가져가는 시대는 끝났다 — '동별 분할 매각 + 다중 시행자 + 프로젝트리츠'가 대형 도심 자산 처분의 표준 패턴으로 자리잡는 중</div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-header">
+            <span class="news-tag logi">물류 · EOD</span>
+            <div class="news-title">
+              <a href="https://dealsite.co.kr/articles/128241" target="_blank">
+                칸서스 인천 오류동 저온물류센터 공매 4회 유찰 — 자본 -64억 완전잠식
+              </a>
+            </div>
+          </div>
+          <div class="news-body">칸서스AM이 시행한 인천 서구 오류동 저온물류센터가 준공 1년6개월 동안 임차인 0명 유지. 2025년 매출 0원·이자비용 54억원·당기순손실 91억원·<strong>자본총계 -64억원으로 완전자본잠식</strong>. 대주단이 EOD(기한이익상실) 선언 후 5월부터 공매를 4회 시행했으나 모두 유찰. 매각 가격 추가 하향 검토 중.</div>
+          <div class="news-point">⚡ 저온 물류는 '에너지비용 + 임차 확약 부재' 이중 부담으로 가장 먼저 자본잠식 도달 — 물류 자산군 내에서도 양극화 가속</div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-header">
+            <span class="news-tag logi">물류 · 거품 청산</span>
+            <div class="news-title">
+              <a href="https://www.investchosun.com/site/data/html_dir/2025/11/19/2025111980143.html" target="_blank">
+                평당 1,300~1,600만원에 산 물류센터들 — 국내 운용사 '동결', 외국계는 '사재기'
+              </a>
+            </div>
+          </div>
+          <div class="news-body">2022년 거래 정점기에 매입된 자산들의 EOD 도미노. 캡스톤AM 인천 오류동(평당 1,600만원, '22년 스마일게이트AM 인수)·코람코 인천 항동(평당 134만원, '21년 쿠팡 책임임차 선매입)·헤리티지 분당 저온 등이 줄줄이 부실 처리. 반면 <strong>KKR이 청라(1조원)·화성·안성 등 중대형 매수</strong>, 외국계는 '저점 진입' 판단으로 사재기 중. 2026년 수도권 신규 공급 86만㎡(10년 최저).</div>
+          <div class="news-point">⚡ '평당 6~700만원도 비싸다'가 시장 합의 — 거품기 자산의 손절(losscut) 청산 → 외국계 저점 매수 → 공급 절벽 회복의 3단 사이클</div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-header">
+            <span class="news-tag office">오피스 시장</span>
+            <div class="news-title">
+              <a href="https://www.etoday.co.kr/news/view/2582002" target="_blank">
+                서울 A급 오피스 공실률 7분기 만에 첫 하락 — CBD 공실 해소가 견인
+              </a>
+            </div>
+          </div>
+          <div class="news-body">'26년 1Q 서울 A급 오피스 평균 공실률 <strong>4.0%(-0.3%p)</strong>, 2024년 1Q 이후 처음으로 상승세 꺾임. 권역별 GBD 2.5%·CBD 4.5%(-0.6%p)·YBD 4.0%. 명목 임대료는 +2~4% 수준 완만 상승. 단, <strong>2026년 하반기 CBD에 25만㎡ 신규 공급 예정</strong> — 단기 공실률 반등 우려. CBD '코어'의 시간이 끝나는 시점.</div>
+          <div class="news-point">⚡ "신축 vs 노후" 양극화 가속 — 노후 자산의 임차인은 신축으로 이동, 노후 오피스는 '리포지셔닝' 또는 '컨버전' 압력 가중</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT : DEALS -->
+    <div class="col-section">
+      <div class="section-title">🏗️ 이번 주 주목할 딜 (Deal Watch)</div>
+      <div class="deal-list">
+
+        <div class="deal-card yongsan-deal">
+          <div class="deal-type-badge">신규 진입</div>
+          <div class="deal-name">
+            <a href="https://www.seoul.co.kr/news/economy/2025/10/31/20251031018003" target="_blank">
+              F&amp;F의 용산 나진상가 10·11동 인수 — 시행→운영 일관 모델
+            </a>
+          </div>
+          <div class="deal-specs">
+            <div class="deal-spec"><span class="spec-label">대상</span><span class="spec-value">특별계획4(10·11동)</span></div>
+            <div class="deal-spec"><span class="spec-label">부지</span><span class="spec-value">3,085.9㎡</span></div>
+            <div class="deal-spec"><span class="spec-label">규모</span><span class="spec-value">100m+ 프라임 오피스</span></div>
+          </div>
+          <div class="deal-desc">패션 대기업 F&amp;F가 IMM인베 '나진산업'의 마지막 동(10·11)을 인수 추진. 단순 매입이 아닌 <strong>프로젝트리츠 구조로 시행·운영까지 일관 수행</strong>이 핵심. 2023년 강남 센터포인트(3,436억원) 매입에 이은 부동산 개발 확장. <strong>'사옥테크 → 시행자 → 프로젝트리츠 운영'</strong>으로 진화 중인 비(非)건설 대기업의 새 전략 표준.</div>
+        </div>
+
+        <div class="deal-card retail-deal">
+          <div class="deal-type-badge">벤치마크</div>
+          <div class="deal-name">
+            <a href="https://www.hankyung.com/economy/article/2021031137931" target="_blank">
+              사운즈한남 — 600평 5동 14가구 + 15개 상점, 도시형 '작은 마을' 복합공간
+            </a>
+          </div>
+          <div class="deal-specs">
+            <div class="deal-spec"><span class="spec-label">위치</span><span class="spec-value">한남동</span></div>
+            <div class="deal-spec"><span class="spec-label">규모</span><span class="spec-value">대지 600평·5개동</span></div>
+            <div class="deal-spec"><span class="spec-label">기획·운영</span><span class="spec-value">JOH · 카카오IX</span></div>
+          </div>
+          <div class="deal-desc">2018년 개장 이래 한남동 핫플로 자리잡은 복합문화 부동산. <strong>JOH(조수용 대표)가 브랜딩·건축·콘텐츠·운영까지 일관 기획</strong>한 보기 드문 케이스. 소유주는 <strong>김정호 베어베터 대표</strong>(네이버 창업 멤버), 운영은 카카오IX. 임차 구성은 카카오IX 자체 브랜드(일호식·세컨드키친·콰르텟·라스트페이지·스틸북스) 다수.</div>
+        </div>
+
+        <div class="deal-card logi-deal">
+          <div class="deal-type-badge">EOD 사례</div>
+          <div class="deal-name">
+            <a href="https://dealsite.co.kr/articles/128241" target="_blank">
+              칸서스 인천 오류동 저온물류센터 — 자본잠식 후 공매 4회 유찰
+            </a>
+          </div>
+          <div class="deal-specs">
+            <div class="deal-spec"><span class="spec-label">유형</span><span class="spec-value">저온 물류센터</span></div>
+            <div class="deal-spec"><span class="spec-label">공실</span><span class="spec-value">준공 1.5년 0%</span></div>
+            <div class="deal-spec"><span class="spec-label">자본</span><span class="spec-value">-64억 완전잠식</span></div>
+          </div>
+          <div class="deal-desc">2024년 3월 준공 후 임차인 단 한 명도 못 받음. PFV 매출 0원·이자비용 54억·당기순손실 91억원. <strong>대주단 EOD 선언 → 5월 공매 시작 → 4회 유찰</strong>. 매각가 추가 하향 검토. 같은 시기 매입된 캡스톤 오류동(평당 1,600만원) + 헤리티지 분당 저온 + KB증권 시화MTV 등 <strong>'22년 정점기 매입 저온 물류 자산군의 동시 부실화</strong>는 향후 12~18개월 안에 시장에 풀릴 매물 파이프라인을 예고.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="report-footer">
+    <span>자료: 서울경제·헤럴드경제·한국경제·뉴스1·딜사이트·이투데이·인베스트조선·서울인사이트프라퍼티(SPI)·이지경제·쿠시먼앤웨이크필드·CBRE 등 &nbsp;|&nbsp; 본 보고서는 GS 피앤엘 신사업 검토 내부 참고 자료입니다. 투자 권유 목적이 아닙니다.</span>
+    <span class="footer-page">1 / 3</span>
+  </div>
+
+</div>
+</div>
+
+
+<!-- =============================== PAGE 2 — 용산 매각 사슬 + 사운즈한남 분석 =============================== -->
+<div class="page">
+<div class="page-inner">
+
+  <div class="report-header">
+    <div class="header-left">
+      <div>
+        <span class="header-badge">GS P&amp;L 신사업</span>
+        <div class="report-title">GS 피앤엘 신사업 검토 : 부동산 개발 시장 동향 보고서</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-sub">이번 주 특집 테마<br><strong style="color:#C9A84C; font-size:9.5pt;">🏙️ 용산이 다시 움직인다 — 30년 매각사슬의 종착 vs 물류 EOD 도미노</strong></div>
+    </div>
+    <div class="header-right">
+      <div class="report-week">2026년 5월 2주차</div>
+      <div class="report-date">발행일 2026. 05. 11 (월) &nbsp;|&nbsp; Vol. 5</div>
+    </div>
+  </div>
+
+  <div class="two-col-equal" style="flex:1; min-height:0;">
+
+    <!-- LEFT : 용산 매각 사슬 -->
+    <div class="col-section">
+
+      <div class="section-title">🗺️ 용산 전자상가의 9년 매각 사슬 (Asset Disposition Chain)</div>
+
+      <div class="yongsan-map">
+        <div class="map-title">📍 용산 나진상가 동별 현재 소유 구도</div>
+        <div class="map-grid">
+          <div class="map-cell f-and-f">
+            <div class="map-bldg">10동</div>
+            <div class="map-owner">F&amp;F 인수 추진</div>
+          </div>
+          <div class="map-cell f-and-f">
+            <div class="map-bldg">11동</div>
+            <div class="map-owner">F&amp;F 인수 추진</div>
+          </div>
+          <div class="map-cell seobu">
+            <div class="map-bldg">12·13동</div>
+            <div class="map-owner">서부T&amp;D</div>
+          </div>
+          <div class="map-cell hyundai">
+            <div class="map-bldg">14동</div>
+            <div class="map-owner">현대엘리베이터</div>
+          </div>
+          <div class="map-cell blitz">
+            <div class="map-bldg">15동</div>
+            <div class="map-owner">블리츠AM (단독)</div>
+          </div>
+          <div class="map-cell blitz">
+            <div class="map-bldg">17·18동</div>
+            <div class="map-owner">블리츠·이지스·세아</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5px; margin-top:5px;">
+          <div class="map-cell f-and-f">
+            <div class="map-bldg">19동</div>
+            <div class="map-owner">F&amp;F 인수 추진<br>(특별계획구역10)</div>
+          </div>
+          <div class="map-cell f-and-f">
+            <div class="map-bldg">20동</div>
+            <div class="map-owner">F&amp;F 인수 추진<br>(특별계획구역10)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title-sm" style="margin-top:8px;">⏱ 매각 타임라인 (IMM Exit Chain)</div>
+      <div class="timeline">
+        <div class="tl-item major">
+          <span class="tl-year">2017</span><span class="tl-actor">IMM인베스트먼트, 나진산업 인수 추진 개시</span>
+          <div class="tl-desc">창업주 故 이병두 회장 별세 후 자녀들이 상속세 마련 위해 매물화. 서부T&amp;D를 제치고 IMM이 우선협상자 선정.</div>
+        </div>
+        <div class="tl-item major">
+          <span class="tl-year">2020</span><span class="tl-actor">IMM, 약 3,000억원에 나진산업 지분 100% 인수 마무리</span>
+          <div class="tl-desc">전자상가 6개동 + 부지 3만여㎡ 확보. <strong>9년 엑시트 사이클</strong>의 출발점.</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2020</span><span class="tl-actor">서부T&amp;D, 약 1,800평 부지 매입</span>
+          <div class="tl-desc">IMM이 대출 상환 + 투자금 회수를 위해 부지 일부 첫 분할 매각.</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2021</span><span class="tl-actor">현대엘리베이터, 나진전자월드(14동) 매입</span>
+          <div class="tl-desc">전자상가 6개동 중 첫 단동 매각 사례.</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2022</span><span class="tl-actor">네오밸류, 15·17·18동 인수</span>
+          <div class="tl-desc">디벨로퍼 네오밸류가 3개동 일괄 매입 — 복합 상업개발 추진. 이후 유동성 확보를 위해 일부 재매각.</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2023</span><span class="tl-actor">블리츠AM, 15동 단독 + 17·18동(이지스AM 공동) 인수</span>
+          <div class="tl-desc">금융권에서 부동산 AM으로 시행 주체 이동. 글로벌세아그룹이 17·18동의 SI(전략적 투자자)로 합류.</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2025</span><span class="tl-actor">서울시, 나진상가 15·17·18동 도시관리계획 결정 고시</span>
+          <div class="tl-desc">최고 26층 신산업 업무시설로 개발 인허가 확정.</div>
+        </div>
+        <div class="tl-item new">
+          <span class="tl-year">2026</span><span class="tl-actor">F&amp;F, 10·11동 + 19·20동(특별계획구역4·10) 인수 추진</span>
+          <div class="tl-desc"><strong>프로젝트리츠 구조</strong> 검토 중. 패션·소비재 대기업의 부동산 시행자 직접 진입의 신호탄. IMM 9년 사이클의 최종 정산.</div>
+        </div>
+      </div>
+
+      <div class="insight-card" style="margin-top:8px;">
+        <div class="insight-h">💡 매각 사슬에서 읽히는 3가지 시그널</div>
+        <div class="insight-p">
+          ① <strong>단일 자산을 동별 분할 매각</strong>해 LP 회수율 극대화 (블록세일 → 동별세일 → 지분세일 진화)<br>
+          ② <strong>매수자 풀이 디벨로퍼·AM·SI·소비재 대기업까지 확대</strong> — '시행 = 건설사' 도식 붕괴<br>
+          ③ <strong>9년 이상의 장기 보유·분할 회수</strong>가 LP 펀드의 표준 엑시트 패턴으로 정착 (펀드 만기 연장 5+5 모델)
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT : 사운즈한남 분석 -->
+    <div class="col-section">
+
+      <div class="section-title">🏡 사운즈한남 — '도시형 복합공간' 성공 사례 해부</div>
+
+      <div class="case-box">
+        <div class="case-title">
+          📌 SOUNDS HANNAM <span class="case-sub">2018년 4월 개장 · 한남동 도심형 복합공간</span>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-stat">
+            <div class="case-stat-label">대지면적</div>
+            <div class="case-stat-value">600</div>
+            <div class="case-stat-unit">평 (약 2,000㎡)</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-label">동(棟) 수</div>
+            <div class="case-stat-value">5</div>
+            <div class="case-stat-unit">동 분동 배치</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-label">레지던스</div>
+            <div class="case-stat-value">14</div>
+            <div class="case-stat-unit">세대</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-label">상점·F&amp;B</div>
+            <div class="case-stat-value">15</div>
+            <div class="case-stat-unit">개 점포</div>
+          </div>
+        </div>
+
+        <div class="case-section">
+          <div class="case-h">기획 주체 — JOH (제이오에이치, 매거진B의 모기업)</div>
+          <div class="case-p">前 NHN(네이버) 디자인총괄 출신 <strong>조수용 대표</strong>가 설립. 브랜딩·건축·콘텐츠·MD 구성·실제 운영까지 <strong>한 회사가 일관 수행</strong>한 보기 드문 케이스. 기존 시행사·시공사·운영사가 분절되던 한국 부동산 개발 산업의 표준 모델에 반례를 제시.</div>
+        </div>
+
+        <div class="case-section">
+          <div class="case-h">소유·운영 구조</div>
+          <div class="case-p">부지 소유: <strong>김정호 베어베터 대표</strong>(네이버 창업 멤버·카카오 주주) | 임차 운영: <strong>카카오IX</strong>(2018.7월 JOH를 자회사로 편입한 이후 운영권 승계). 즉 '<strong>소유주는 개인 디벨로퍼, 운영은 IP 보유 기업</strong>'의 분리 모델.</div>
+        </div>
+
+        <div class="case-section">
+          <div class="case-h">임차 구성 (Anchor Tenant 전략)</div>
+          <div class="tenant-row">
+            <span class="tenant-chip kakao">일호식 (한식)</span>
+            <span class="tenant-chip kakao">세컨드키친 (비스트로)</span>
+            <span class="tenant-chip kakao">콰르텟 (디저트카페)</span>
+            <span class="tenant-chip kakao">라스트페이지 (와인바)</span>
+            <span class="tenant-chip kakao">스틸북스 (서점)</span>
+            <span class="tenant-chip kakao">스틸로 (키즈카페)</span>
+            <span class="tenant-chip">필립스 옥션</span>
+            <span class="tenant-chip">레지던스 14세대</span>
+          </div>
+          <div class="case-p" style="margin-top:6px;">15개 상점 중 <strong>약 80%가 카카오IX 자체 PB 브랜드</strong>로 구성 — 부동산 임대수익 + IP 매출이 동시에 발생하는 '<strong>버티컬 임차(Vertical Tenancy)</strong>' 구조. 일반 PM/LM 운영과는 차원이 다른 임차 안정성·콘셉트 일관성 확보.</div>
+        </div>
+
+        <div class="case-section">
+          <div class="case-h">개발 시장에 미친 영향</div>
+          <div class="case-p">① 카카오가 '<strong>사운즈 판교</strong>' 후속 프로젝트 추진(2020년 발표)<br>② '복합문화공간 = 소셜 가치·브랜드 가치' 등식을 시장에 정착시킴 — 성수 무신사 스퀘어·디뮤지엄·코너스톤 한남 등 후속작 다수<br>③ <strong>'마을 단위 분동(村型 分棟) 배치'</strong>가 도심 소필지 복합개발의 디자인 정형으로 자리잡음</div>
+        </div>
+
+        <div class="case-section">
+          <div class="case-h">투자·개발 관점에서 갖는 의미</div>
+          <div class="case-p">• 600평 소필지가 <strong>한남 핫플의 표준 좌표</strong>로 기능 (인근 임대료 인상 견인)<br>• '대형 마스터플랜 없이' 소필지·소자본으로도 <strong>장기 브랜드 자산화 가능성 입증</strong><br>• 일반 임차 대비 <strong>운영사 직접 임차의 NOI 변동성이 낮다</strong>는 데이터 축적</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="report-footer">
+    <span>자료: 한국경제·서울신문·헤럴드경제·뉴시스·딜사이트·JOH&amp;Company·카카오IX·서울인사이트프라퍼티(SPI)·머니투데이 등 &nbsp;|&nbsp; 본 보고서는 GS 피앤엘 신사업 검토 내부 참고 자료입니다.</span>
+    <span class="footer-page">2 / 3</span>
+  </div>
+
+</div>
+</div>
+
+
+<!-- =============================== PAGE 3 — 물류 EOD + 용어 + 트렌드 + GS 시사점 =============================== -->
+<div class="page">
+<div class="page-inner">
+
+  <div class="report-header">
+    <div class="header-left">
+      <div>
+        <span class="header-badge">GS P&amp;L 신사업</span>
+        <div class="report-title">GS 피앤엘 신사업 검토 : 부동산 개발 시장 동향 보고서</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-sub">이번 주 특집 테마<br><strong style="color:#C9A84C; font-size:9.5pt;">🏙️ 용산이 다시 움직인다 — 30년 매각사슬의 종착 vs 물류 EOD 도미노</strong></div>
+    </div>
+    <div class="header-right">
+      <div class="report-week">2026년 5월 2주차</div>
+      <div class="report-date">발행일 2026. 05. 11 (월) &nbsp;|&nbsp; Vol. 5</div>
+    </div>
+  </div>
+
+  <div class="two-col-equal" style="flex:1; min-height:0;">
+
+    <!-- LEFT : 용어 + EOD 도미노 -->
+    <div class="col-section">
+
+      <div class="section-title">📖 이번 주 부동산 개발 용어</div>
+
+      <div class="term-box">
+        <div>
+          <span class="term-word">EOD</span>
+          <span class="term-eng">Event of Default — 기한이익상실</span>
+        </div>
+        <div class="term-full">대주(貸主)가 만기 전 즉시 회수에 나설 수 있게 되는 '대출계약 위반 사건'</div>
+        <div class="term-def">
+          PF·인수금융 등 대출 계약은 차주(借主)에게 <strong>이자·원금을 정해진 일정대로 갚을 권리(=기한의 이익)</strong>를 부여합니다. 그런데 차주가 ① 이자 미지급 ② DSCR·LTV 등 약정 비율 위반 ③ 임대수익 부족 ④ 담보가치 급락 등 사유에 해당하면, 대주는 "<strong>이 기한의 이익은 더 이상 보장하지 않는다</strong>"고 선언하고 <strong>즉시 원리금 전액 회수권</strong>을 행사합니다. 부동산 PF에서는 결과적으로 <strong>공매·NPL 매각·AMC 위임</strong>으로 이어집니다.
+        </div>
+        <div class="term-analogy">
+          <strong>💡 비유:</strong> 신용카드 연체와 비슷합니다. 평소엔 매달 결제만 하면 되지만, 일정 횟수·금액을 넘기면 카드사가 "전체 카드 한도 사용분을 지금 당장 다 갚아라"라고 통보하죠. 부동산 PF에서 EOD는 <strong>이 통보의 부동산 버전</strong>입니다. 다만 부동산은 담보가 큰 만큼 회수 절차가 <strong>훨씬 길고, 그 사이 자산가치는 더 하락</strong>합니다.
+        </div>
+        <div class="term-trio">
+          <div class="trio-card">
+            <div class="trio-label">트리거 1</div>
+            <div class="trio-name">이자 미지급</div>
+            <div class="trio-val">통상 30~90일</div>
+          </div>
+          <div class="trio-card">
+            <div class="trio-label">트리거 2</div>
+            <div class="trio-name">DSCR &lt; 1.0</div>
+            <div class="trio-val">NOI &lt; 이자</div>
+          </div>
+          <div class="trio-card">
+            <div class="trio-label">트리거 3</div>
+            <div class="trio-name">LTV &gt; 약정</div>
+            <div class="trio-val">담보가치 급락</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eod-box">
+        <div class="eod-title">🚨 2026년 진행 중인 '물류 EOD 도미노'</div>
+        <div class="eod-row">
+          <div class="eod-cell">
+            <div class="eod-asset">캡스톤 인천 오류동</div>
+            <div class="eod-loc">'22년 스마일게이트AM 인수</div>
+            <div class="eod-price">평당 1,600만원</div>
+            <div class="eod-status">EOD 발생 · 대주단 회수 난항 (SPI 분석)</div>
+          </div>
+          <div class="eod-cell">
+            <div class="eod-asset">칸서스 인천 오류동(저온)</div>
+            <div class="eod-loc">'24년 3월 준공</div>
+            <div class="eod-price">자본 -64억</div>
+            <div class="eod-status">매출 0원·완전잠식 · 공매 4회 유찰</div>
+          </div>
+          <div class="eod-cell">
+            <div class="eod-asset">헤리티지운용 분당(저온)</div>
+            <div class="eod-loc">분당 저온 물류센터</div>
+            <div class="eod-price">EOD → 공매</div>
+            <div class="eod-status">고가 매입 + 임차인 미확보 동일 패턴</div>
+          </div>
+          <div class="eod-cell">
+            <div class="eod-asset">KB증권 시화MTV</div>
+            <div class="eod-loc">시화 MTV 물류센터</div>
+            <div class="eod-price">EOD 발생</div>
+            <div class="eod-status">증권사 PI 부담 떠안음 · 매각 검토</div>
+          </div>
+        </div>
+        <div style="font-size:7.5pt; color:#7a3030; line-height:1.55; padding:5px 0 0 0; border-top:1px dashed #B91C1C44;">
+          <strong style="color:#B91C1C;">패턴:</strong> 모두 '22년 정점기 평당 1,200~1,600만원에 매입 → 금리 인상기에 NOI 부족 → DSCR &lt; 1.0 → EOD. 반면 코람코 인천 항동 드림물류센터(평당 134만원·쿠팡 책임임차)는 정상 운영 — <strong>가격이 아니라 임차 확약 유무가 EOD를 가른다</strong>.
+        </div>
+      </div>
+
+      <div class="section-title-sm" style="margin-top:11px;">📚 함께 알아두면 좋은 보너스 용어</div>
+      <div class="bonus-terms-mini">
+        <div class="bonus-term-mini">
+          <div class="btm-word">셀다운 <span class="btm-eng">Sell-Down</span></div>
+          <div class="btm-def">자산 인수 직후 일부 지분을 다른 투자자에게 <strong>재매각해 자기자본 부담을 줄이는</strong> 행위. 나진상가처럼 동별로 매각이 이어지는 '<strong>매각 사슬</strong>'의 작은 단위 버전.</div>
+        </div>
+        <div class="bonus-term-mini">
+          <div class="btm-word">앵커테넌트 <span class="btm-eng">Anchor Tenant</span></div>
+          <div class="btm-def">집객을 좌우하는 <strong>핵심 임차인</strong>. 사운즈한남에서는 스틸북스·일호식 같은 자체 PB 브랜드가 앵커. 일반 임대 대비 임차료를 깎아주더라도 '<strong>방문 유발력</strong>'을 확보.</div>
+        </div>
+        <div class="bonus-term-mini">
+          <div class="btm-word">용적률 <span class="btm-eng">FAR · 容積率</span></div>
+          <div class="btm-def">대지면적 대비 <strong>건물 연면적의 비율</strong>(%). 나진상가 10·11동의 용적률 800%는 부지 1평당 8평을 지을 수 있다는 뜻. <strong>개발이익의 출발점</strong>.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT : 트렌드 + 다음주 + GS 시사점 -->
+    <div class="col-section">
+
+      <div class="section-title">📊 시장 흐름 한눈에 보기</div>
+      <div class="trend-grid">
+        <div class="trend-card">
+          <div class="trend-icon">🏢</div>
+          <div>
+            <div class="trend-sector">오피스 / 공실률 첫 하락</div>
+            <div class="trend-text">1Q '26 서울 A급 4.0%(-0.3%p) · GBD 2.5% 최저. CBD 25만㎡ 공급 변수.</div>
+          </div>
+        </div>
+        <div class="trend-card">
+          <div class="trend-icon">📦</div>
+          <div>
+            <div class="trend-sector">물류 / EOD 청산 ↔ 외국계 사재기</div>
+            <div class="trend-text">'22년 정점기 자산 부실화. 신규 공급 86만㎡(10년 최저). KKR 청라·화성·안성 매수.</div>
+          </div>
+        </div>
+        <div class="trend-card">
+          <div class="trend-icon">🛍️</div>
+          <div>
+            <div class="trend-sector">리테일 / 성수·강남 임대료↑</div>
+            <div class="trend-text">성수 +10%·강남 +9% (외국인 관광 회복·원화 약세). 복합문화공간 수요 견조.</div>
+          </div>
+        </div>
+        <div class="trend-card">
+          <div class="trend-icon">🏨</div>
+          <div>
+            <div class="trend-sector">호텔 / 럭스케이핑·역사 스테이</div>
+            <div class="trend-text">2030년까지 럭셔리 2,800실 추가 공급. 용산·성수·잠실 분산 입지.</div>
+          </div>
+        </div>
+        <div class="trend-card">
+          <div class="trend-icon">🏗️</div>
+          <div>
+            <div class="trend-sector">시행 / 비건설 대기업 진입</div>
+            <div class="trend-text">F&amp;F·소비재 기업의 '사옥테크 → 시행자' 진화. 프로젝트리츠 활용 가속.</div>
+          </div>
+        </div>
+        <div class="trend-card">
+          <div class="trend-icon">💸</div>
+          <div>
+            <div class="trend-sector">PF / 자기자본 20% 의무화 임박</div>
+            <div class="trend-text">토담대 연체율 30% 돌파. 정부 PF 구조개편 — 시행 진입장벽 상향.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-week-box">
+        <div class="next-week-title">📅 다음 주(5월 3주차) 주목 포인트</div>
+        <div class="next-week-item">F&amp;F 나진상가 인수 본계약 체결 여부 — 프로젝트리츠 구조 공식화</div>
+        <div class="next-week-item">5월 둘째 주 한국은행 금통위 결과 — PF·인수금융 금리 영향</div>
+        <div class="next-week-item">칸서스 오류동 5차 공매 입찰 결과 — 물류 자산 청산가격 첫 시그널</div>
+        <div class="next-week-item">'사운즈 판교' 카카오 후속 프로젝트 개장 일정 업데이트</div>
+      </div>
+
+      <div class="gspnl-box">
+        <div class="gspnl-title">💼 GS P&amp;L 신사업 관점 5대 시사점</div>
+        <div class="gspnl-item"><strong>① 'IP 일관 운영형' 복합공간 모델 검토</strong> — 사운즈한남은 'JOH = 기획+운영' 일관 모델로 NOI 변동성을 낮춤. 파르나스 그룹의 호텔 IP(파르나스·나인트리) + GS 그룹 F&amp;B(리테일·BBQ·키친) 자원을 결합하면 동일한 '버티컬 임차' 구조 구현 가능.</div>
+        <div class="gspnl-item"><strong>② 용산 재개발 사이클의 '운영자 포지션' 모색</strong> — F&amp;F가 시행자로 진입하지만, 향후 10·11동 프라임 오피스 + 19·20동 상부 시설의 <strong>호텔·서비스드 레지던스·F&amp;B 운영 파트너</strong> 자리는 비어 있을 가능성 高. 용산국제업무지구 인접 입지 = 파르나스 비즈 호텔(나인트리) 확장 후보지.</div>
+        <div class="gspnl-item"><strong>③ 저점기 물류 자산 인수 검토 — 단, '임차 확약 필수'</strong> — 평당 6~700만원대까지 가격이 내려오는 시기. 단순 가격이 아니라 <strong>대형 3PL·이커머스 책임임차 확보 여부</strong>가 EOD 회피의 절대 조건. 코람코 항동 모델 벤치마킹.</div>
+        <div class="gspnl-item"><strong>④ 프로젝트리츠를 GS P&amp;L 신사업의 표준 비히클(Vehicle)로 검토</strong> — F&amp;F가 검토 중인 모델은 GS P&amp;L에도 동일 적용 가능. 위탁관리리츠 + AMC 위임 구조로 <strong>개발→임대→배당</strong>까지 일관 수행하는 사업 단위(SPC) 구성을 미리 설계.</div>
+        <div class="gspnl-item"><strong>⑤ '동별 분할 매각 + 다중 시행자' 트렌드를 자산 처분 전략에 반영</strong> — 보유 자산(파르나스 타워 등) 부분 매각이나 신규 인수 시, '한 번에 통째'가 아닌 '<strong>지분·동별 분할 + 운영권 유보</strong>' 옵션을 표준 안건으로. LP 회수율 + 운영 지속성을 동시 확보하는 협상 카드.</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="report-footer">
+    <span>자료: 인베스트조선·딜사이트·이투데이·서울인사이트프라퍼티(SPI)·KPMG·CBRE 코리아·쿠시먼앤웨이크필드·NAI Korea 등 &nbsp;|&nbsp; 본 보고서는 GS 피앤엘 신사업 검토 내부 참고 자료입니다. 투자 권유 목적이 아닙니다.</span>
+    <span class="footer-page">3 / 3</span>
+  </div>
+
+</div>
+</div>
+
+</body>
+</html>
